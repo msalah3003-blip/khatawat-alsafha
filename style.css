@@ -140,3 +140,6 @@ footer.site nav a{border:0;color:var(--soft);font-weight:700}
   .print-foot{display:block!important;font-size:9.5pt;color:#333;border-top:1px solid #999;margin-top:8pt;padding-top:4pt}
 }
 .print-foot{display:none}
+
+/* math runs stay left-to-right inside Arabic text */
+.m{direction:ltr;unicode-bidi:isolate}
