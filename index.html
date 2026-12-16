@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حل كتاب التقييمات رياضيات الصف الخامس الابتدائي الترم الأول — خطوات الصفحة</title>
-<meta name="description" content="شرح وحل كل صفحة من كتاب الأداءات والتقييمات رياضيات الصف الخامس الابتدائي الترم الأول: خطوات الحل بالترتيب ثم الإجابة، مع رقم صفحة الكتاب والدرس. مجاني ومن كتاب الوزارة.">
+<meta name="description" content="حل صفحات كتاب الأداءات والتقييمات رياضيات الصف الخامس الابتدائي الترم الأول، صفحة بصفحة وأسبوع بأسبوع: خطوات الحل بالترتيب ثم الإجابة، مع رقم صفحة الكتاب والدرس. مجاني ومن كتاب الوزارة.">
 <link rel="canonical" href="https://msalah3003-blip.github.io/khatawat-alsafha/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="خطوات الصفحة">
@@ -27,7 +27,7 @@
   <div class="chips"><span class="chip week">الأسبوع الأول</span><span class="chip coral">الصف الخامس الابتدائي</span><span class="chip">الفصل الدراسي الأول 2026/2027</span></div>
   <h1>حل كتاب الأداءات والتقييمات — رياضيات الصف الخامس الابتدائي — الترم الأول</h1>
   <p class="promise">الخطوات أولًا، والإجابة بعدها.</p>
-  <p>كل صفحة من كتاب الأداءات والتقييمات ليها صفحة هنا: بنشرح كل سؤال خطوة بخطوة بالترتيب اللي الطالب بيحل بيه، وبعدها بنكتب الإجابة في صندوق منفصل يسهل تلاقيه، وبنقول لك السؤال ده في صفحة كام وفي أنهي درس.</p>
+  <p>الصفحات بتنزل أسبوع بأسبوع، والأسبوع الأول جاهز. بنشرح كل سؤال خطوة بخطوة بالترتيب اللي الطالب بيحل بيه، وبعدها بنكتب الإجابة في صندوق منفصل يسهل تلاقيه، وبنقول لك السؤال ده في صفحة كام وفي أنهي درس. <span id="pages-state">اللي نزل لحد دلوقتي هو اللي في القايمة تحت، ومفيش وعد بغير كده.</span></p>
   <p>الأسئلة من كتاب الوزارة نفسه، والصفحة مرتبطة بملف الوزارة الرسمي. إحنا مش بنبيع أي حاجة، ومفيش إعلانات، ومفيش اشتراك مدفوع.</p>
 </div>
 <ul class="cards">
@@ -52,5 +52,20 @@
   <p class="small">الأسئلة من كتاب «الأداءات والتقييمات — الرياضيات — الصف الخامس الابتدائي — الفصل الدراسي الأول 2026/2027» الصادر عن وزارة التربية والتعليم والتعليم الفني المصرية، والشرح والحلول من إعداد الموقع. الموقع مجاني ولا يبيع شيئًا.</p>
   <p class="small">صفحة الكتاب على مكتبة الوزارة: <a href="https://studentbooks.moe.gov.eg/Performance_Assessments/" rel="noopener">studentbooks.moe.gov.eg</a></p>
 </div></footer>
+<script>
+/* The count is read from the cards on this page, so the promise can never be bigger than the site. */
+(function () {
+  var nums = Array.prototype.map.call(document.querySelectorAll('.cards a[href^="page-"]'), function (a) {
+    var m = /page-(\d+)\.html/.exec(a.getAttribute('href'));
+    return m ? parseInt(m[1], 10) : null;
+  }).filter(function (n) { return n; }).sort(function (a, b) { return a - b; });
+  var el = document.getElementById('pages-state');
+  if (!el || !nums.length) return;
+  var n = nums.length;
+  var word = n === 1 ? 'صفحة واحدة' : (n === 2 ? 'صفحتان' : (n <= 10 ? n + ' صفحات' : n + ' صفحة'));
+  el.textContent = 'اللي نزل لحد دلوقتي: ' + word +
+    (n > 1 ? '، من صفحة ' + nums[0] + ' لصفحة ' + nums[n - 1] : '، صفحة ' + nums[0]) + '.';
+})();
+</script>
 </body>
 </html>
