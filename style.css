@@ -143,3 +143,4 @@ footer.site nav a{border:0;color:var(--soft);font-weight:700}
 
 /* math runs stay left-to-right inside Arabic text */
 .m{direction:ltr;unicode-bidi:isolate}
+.item .m{white-space:nowrap}
