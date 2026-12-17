@@ -6,9 +6,11 @@ from content import PAGES
 from content2 import PAGES2
 from content3 import PAGES3
 from content4 import PAGES4
+from content5 import PAGES5
 PAGES.update(PAGES2)
 PAGES.update(PAGES3)
 PAGES.update(PAGES4)
+PAGES.update(PAGES5)
 
 BASE = "https://msalah3003-blip.github.io/khatawat-alsafha/"
 SITE = "خطوات الصفحة"
@@ -151,7 +153,7 @@ def build_index():
                      f'<span class="m">{p["lesson"]} · {len(p["items"])} سؤالًا مشروحًا</span></a></li>')
     body = f"""<main class="wrap">
 <div class="hero">
-  <div class="chips"><span class="chip week">الأسبوعان الأول والثاني</span><span class="chip coral">{GRADE}</span><span class="chip">{TERM}</span></div>
+  <div class="chips"><span class="chip week">الأسبوعان الأول والثاني والثالث</span><span class="chip coral">{GRADE}</span><span class="chip">{TERM}</span></div>
   <h1>حل كتاب الأداءات والتقييمات — رياضيات {GRADE} — الترم الأول</h1>
   <p class="promise">الخطوات أولًا، والإجابة بعدها.</p>
   <p>كل صفحة من كتاب الأداءات والتقييمات ليها صفحة هنا: بنشرح كل سؤال خطوة بخطوة بالترتيب اللي الطالب بيحل بيه، وبعدها بنكتب الإجابة في صندوق منفصل يسهل تلاقيه، وبنقول لك السؤال ده في صفحة كام وفي أنهي درس.</p>
@@ -160,7 +162,7 @@ def build_index():
 <ul class="cards">
 {"".join(cards)}
 </ul>
-<p class="small">المنشور الآن أسبوعان: صفحات 4 إلى 7 (الدروس من الأول إلى الثالث والتقييم الأسبوعي)، وصفحات 8 و9 و10 (الدرس الرابع: مقارنة الكسور العشرية، والخامس: تقريبها، والسادس: تقدير مجموعها)، وصفحة 11 (التقييم الأسبوعي الثاني بالنماذج أ وب وج). بقية الأسابيع تنزل أسبوعًا بأسبوع، وكل صفحة تُراجع على صفحة الكتاب قبل نشرها.</p>
+<p class="small">المنشور الآن ثلاثة أسابيع: صفحات 4 إلى 7 (الدروس من الأول إلى الثالث والتقييم الأسبوعي)، وصفحات 8 و9 و10 (الدرس الرابع: مقارنة الكسور العشرية، والخامس: تقريبها، والسادس: تقدير مجموعها)، وصفحة 11 (التقييم الأسبوعي الثاني بالنماذج أ وب وج)، وصفحة 12 (الدرس السابع: نمذجة جمع الكسور العشرية). بقية الأسابيع تنزل أسبوعًا بأسبوع، وكل صفحة تُراجع على صفحة الكتاب قبل نشرها.</p>
 <div class="src">
   <h2>المصدر</h2>
   <p>كتاب «الأداءات والتقييمات — الرياضيات — {GRADE} — {TERM}»، وزارة التربية والتعليم والتعليم الفني المصرية. <a href="{MIN_URL}" rel="noopener">ملف الكتاب الرسمي (PDF)</a> — <a href="{LIB_URL}" rel="noopener">مكتبة الوزارة</a>.</p>
