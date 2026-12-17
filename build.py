@@ -9,12 +9,14 @@ from content4 import PAGES4
 from content5 import PAGES5
 from content6 import PAGES6
 from content7 import PAGES7
+from content8 import PAGES8
 PAGES.update(PAGES2)
 PAGES.update(PAGES3)
 PAGES.update(PAGES4)
 PAGES.update(PAGES5)
 PAGES.update(PAGES6)
 PAGES.update(PAGES7)
+PAGES.update(PAGES8)
 
 BASE = "https://msalah3003-blip.github.io/khatawat-alsafha/"
 SITE = "خطوات الصفحة"
@@ -119,7 +121,7 @@ def build_page(n):
     if next_n:
         pager += f'<a class="next" href="page-{next_n}.html"><span class="k">الصفحة التالية</span><span class="v">صفحة {next_n}</span></a>'
     else:
-        pager += f'<a class="next" href="index.html"><span class="k">نهاية الأسبوع الثالث</span><span class="v">كل الصفحات</span></a>'
+        pager += f'<a class="next" href="index.html"><span class="k">بقية الدرس التاسع</span><span class="v">كل الصفحات</span></a>'
     pager += "</div>"
     jsonld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource",'
               f'"name":"{p["title"]}","inLanguage":"ar","isAccessibleForFree":true,'
@@ -166,7 +168,7 @@ def build_index():
 <ul class="cards">
 {"".join(cards)}
 </ul>
-<p class="small">المنشور الآن ثلاثة أسابيع: صفحات 4 إلى 7 (الدروس من الأول إلى الثالث والتقييم الأسبوعي)، وصفحات 8 و9 و10 (الدرس الرابع: مقارنة الكسور العشرية، والخامس: تقريبها، والسادس: تقدير مجموعها)، وصفحة 11 (التقييم الأسبوعي الثاني بالنماذج أ وب وج)، وصفحة 12 (الدرس السابع: نمذجة جمع الكسور العشرية)، وصفحة 13 (الأداء المنزلي للدرس السابع وبداية الدرس الثامن)، وصفحة 14 (نشاط الدرس الثامن والأداء المنزلي والتقييم الأسبوعي بالنموذجين أ وب). بقية الأسابيع تنزل أسبوعًا بأسبوع، وكل صفحة تُراجع على صفحة الكتاب قبل نشرها.</p>
+<p class="small">المنشور الآن صفحات 4 إلى 15، تبدأ بالدروس من الأول إلى الثالث (الدروس من الأول إلى الثالث والتقييم الأسبوعي)، وصفحات 8 و9 و10 (الدرس الرابع: مقارنة الكسور العشرية، والخامس: تقريبها، والسادس: تقدير مجموعها)، وصفحة 11 (التقييم الأسبوعي الثاني بالنماذج أ وب وج)، وصفحة 12 (الدرس السابع: نمذجة جمع الكسور العشرية)، وصفحة 13 (الأداء المنزلي للدرس السابع وبداية الدرس الثامن)، وصفحة 14 (نشاط الدرس الثامن والأداء المنزلي والتقييم الأسبوعي بالنموذجين أ وب)، وصفحة 15 (التقييم الأسبوعي نموذج ج، وبداية الدرس التاسع: تقدير الفرق بين عددين عشريين). بقية الأسابيع تنزل أسبوعًا بأسبوع، وكل صفحة تُراجع على صفحة الكتاب قبل نشرها.</p>
 <div class="src">
   <h2>المصدر</h2>
   <p>كتاب «الأداءات والتقييمات — الرياضيات — {GRADE} — {TERM}»، وزارة التربية والتعليم والتعليم الفني المصرية. <a href="{MIN_URL}" rel="noopener">ملف الكتاب الرسمي (PDF)</a> — <a href="{LIB_URL}" rel="noopener">مكتبة الوزارة</a>.</p>
