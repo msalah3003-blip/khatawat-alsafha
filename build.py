@@ -35,7 +35,7 @@ SITE = "خطوات الصفحة"
 MIN_URL = ("https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/"
            "Primary/Primary5/Term1/Book_of_Performance_and_Evaluations/Math_ar_prim5_t1_Assmt.pdf")
 LIB_URL = "https://studentbooks.moe.gov.eg/Performance_Assessments/"
-CHANNEL = "https://www.youtube.com/@behaviorlab_ar?sub_confirmation=1"
+HUB = "https://msalah3003-blip.github.io/"
 GRADE = "الصف الخامس الابتدائي"
 TERM = "الفصل الدراسي الأول 2026/2027"
 OUT = os.path.dirname(os.path.abspath(__file__))
@@ -65,6 +65,9 @@ def page_shell(title, desc, body, canonical, extra_head=""):
     <a href="about.html">عن الموقع</a>
   </nav>
 </div></header>
+<div class="strip"><div class="wrap">
+  <p>كل قنواتنا ومواقعنا في مكان واحد. <a href="{HUB}" target="_blank" rel="noopener">افتح الصفحة</a></p>
+</div></div>
 {body}
 <footer class="site"><div class="wrap">
   <nav>
@@ -75,6 +78,10 @@ def page_shell(title, desc, body, canonical, extra_head=""):
   </nav>
   <p class="small">الأسئلة من كتاب «الأداءات والتقييمات — الرياضيات — {GRADE} — {TERM}» الصادر عن وزارة التربية والتعليم والتعليم الفني المصرية، والشرح والحلول من إعداد الموقع. الموقع مجاني ولا يبيع شيئًا.</p>
   <p class="small">صفحة الكتاب على مكتبة الوزارة: <a href="{LIB_URL}" rel="noopener">studentbooks.moe.gov.eg</a></p>
+  <div class="footcta">
+    <p><b>خطوات الصفحة واحد من مواقع كتير.</b> رياضيات، علوم، عربي، تاريخ، وشرح مبسّط — كل المواقع والقنوات اللي بنعملها في مكان واحد.</p>
+    <a class="btn" href="{HUB}" target="_blank" rel="noopener">كل المواقع والقنوات</a>
+  </div>
 </div></footer>
 </body>
 </html>"""
@@ -156,8 +163,8 @@ def build_page(n):
 </section>
 {pager}
 <div class="ask">
-  <p>الموقع مجاني بالكامل، ومفيش أي مقابل. لو حابب تعرف لما تنزل صفحات جديدة، اشترك في القناة.</p>
-  <a class="btn" href="{CHANNEL}" target="_blank" rel="noopener">اشترك في القناة</a>
+  <p>الموقع مجاني بالكامل، ومفيش أي مقابل، ومفيش إعلانات ولا اشتراك.</p>
+  <p class="small">موقع آخر لنفس الصف، لكن مادة تانية (النحو): <a class="url" href="https://msalah3003-blip.github.io/waraqat-nahw/" target="_blank" rel="noopener" dir="ltr">msalah3003-blip.github.io/waraqat-nahw/</a></p>
 </div>
 <p class="print-foot">خطوات الصفحة — صفحة {n} من كتاب الأداءات والتقييمات، الرياضيات، {GRADE}، {TERM}. الأسئلة من كتاب وزارة التربية والتعليم، والشرح من الموقع.</p>
 </main>"""
@@ -190,8 +197,8 @@ def build_index():
   <p>كتاب «الأداءات والتقييمات — الرياضيات — {GRADE} — {TERM}»، وزارة التربية والتعليم والتعليم الفني المصرية. <a href="{MIN_URL}" rel="noopener">ملف الكتاب الرسمي (PDF)</a> — <a href="{LIB_URL}" rel="noopener">مكتبة الوزارة</a>.</p>
 </div>
 <div class="ask">
-  <p>الموقع مجاني بالكامل، ومفيش أي مقابل. لو حابب تعرف لما تنزل صفحات جديدة، اشترك في القناة.</p>
-  <a class="btn" href="{CHANNEL}" target="_blank" rel="noopener">اشترك في القناة</a>
+  <p>الموقع مجاني بالكامل، ومفيش أي مقابل، ومفيش إعلانات ولا اشتراك.</p>
+  <p class="small">موقع آخر لنفس الصف، لكن مادة تانية (النحو): <a class="url" href="https://msalah3003-blip.github.io/waraqat-nahw/" target="_blank" rel="noopener" dir="ltr">msalah3003-blip.github.io/waraqat-nahw/</a></p>
 </div>
 </main>"""
     desc = ("شرح وحل كل صفحة من كتاب الأداءات والتقييمات رياضيات الصف الخامس الابتدائي الترم الأول: "
@@ -229,8 +236,8 @@ def build_about():
 </article>
 </section>
 <div class="ask">
-  <p>لو حابب تعرف لما تنزل صفحات جديدة، اشترك في القناة.</p>
-  <a class="btn" href="{CHANNEL}" target="_blank" rel="noopener">اشترك في القناة</a>
+  <p>الموقع مجاني بالكامل، ومفيش أي مقابل.</p>
+  <p class="small">موقع آخر لنفس الصف، لكن مادة تانية (النحو): <a class="url" href="https://msalah3003-blip.github.io/waraqat-nahw/" target="_blank" rel="noopener" dir="ltr">msalah3003-blip.github.io/waraqat-nahw/</a></p>
 </div>
 </main>"""
     return page_shell(f"عن الموقع | {SITE}", "عن موقع خطوات الصفحة: شرح وحل صفحات كتاب الأداءات والتقييمات رياضيات الصف الخامس الابتدائي، من كتاب الوزارة ومجانًا.", body, f"{BASE}about.html")
