@@ -147,3 +147,10 @@ footer.site nav a{border:0;color:var(--soft);font-weight:700}
 /* math runs stay left-to-right inside Arabic text */
 .m{direction:ltr;unicode-bidi:isolate}
 .item .m{white-space:normal}
+/* اختيار من متعدد: كل سؤال في بلوكه، والخيارات في شبكة 2×2 */
+.mcq{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.mcq:last-child{margin-bottom:14px}
+.mcq .stem{margin:0 0 6px;font-weight:600}
+.mcq .opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.mcq .opts li{white-space:normal}
+@media(max-width:520px){.mcq .opts{grid-template-columns:1fr 1fr;gap:0 10px}}
