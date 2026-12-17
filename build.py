@@ -5,8 +5,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import PAGES
 from content2 import PAGES2
 from content3 import PAGES3
+from content4 import PAGES4
 PAGES.update(PAGES2)
 PAGES.update(PAGES3)
+PAGES.update(PAGES4)
 
 BASE = "https://msalah3003-blip.github.io/khatawat-alsafha/"
 SITE = "خطوات الصفحة"
@@ -111,7 +113,7 @@ def build_page(n):
     if next_n:
         pager += f'<a class="next" href="page-{next_n}.html"><span class="k">الصفحة التالية</span><span class="v">صفحة {next_n}</span></a>'
     else:
-        pager += f'<a class="next" href="index.html"><span class="k">نهاية الأسبوع الأول</span><span class="v">كل الصفحات</span></a>'
+        pager += f'<a class="next" href="index.html"><span class="k">نهاية الأسبوع الثاني</span><span class="v">كل الصفحات</span></a>'
     pager += "</div>"
     jsonld = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource",'
               f'"name":"{p["title"]}","inLanguage":"ar","isAccessibleForFree":true,'
@@ -158,7 +160,7 @@ def build_index():
 <ul class="cards">
 {"".join(cards)}
 </ul>
-<p class="small">المنشور الآن أسبوعان: صفحات 4 إلى 7 (الدروس من الأول إلى الثالث والتقييم الأسبوعي)، ووصفحات 8 و9 و10 (الدرس الرابع: مقارنة الكسور العشرية، والخامس: تقريبها، والسادس: تقدير مجموعها). بقية الأسابيع تنزل أسبوعًا بأسبوع، وكل صفحة تُراجع على صفحة الكتاب قبل نشرها.</p>
+<p class="small">المنشور الآن أسبوعان: صفحات 4 إلى 7 (الدروس من الأول إلى الثالث والتقييم الأسبوعي)، وصفحات 8 و9 و10 (الدرس الرابع: مقارنة الكسور العشرية، والخامس: تقريبها، والسادس: تقدير مجموعها)، وصفحة 11 (التقييم الأسبوعي الثاني بالنماذج أ وب وج). بقية الأسابيع تنزل أسبوعًا بأسبوع، وكل صفحة تُراجع على صفحة الكتاب قبل نشرها.</p>
 <div class="src">
   <h2>المصدر</h2>
   <p>كتاب «الأداءات والتقييمات — الرياضيات — {GRADE} — {TERM}»، وزارة التربية والتعليم والتعليم الفني المصرية. <a href="{MIN_URL}" rel="noopener">ملف الكتاب الرسمي (PDF)</a> — <a href="{LIB_URL}" rel="noopener">مكتبة الوزارة</a>.</p>
