@@ -154,3 +154,13 @@ footer.site nav a{border:0;color:var(--soft);font-weight:700}
 .mcq .opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
 .mcq .opts li{white-space:normal}
 @media(max-width:520px){.mcq .opts{grid-template-columns:1fr 1fr;gap:0 10px}}
+
+/* hub strip + footer block */
+.strip{background:var(--navy-2);color:#dfe6f7;padding:8px 0;font-size:14.5px}
+.strip .wrap{max-width:900px}
+.strip p{margin:0;text-align:center}
+.strip a{color:#ff9b86;font-weight:800;border:0;margin-inline-start:6px}
+.footcta{background:var(--sky);border:1px solid #d3ddf3;border-radius:14px;padding:14px 16px;margin:16px 0 0}
+.footcta p{margin:0 0 10px;color:var(--soft);font-size:15px;line-height:1.7}
+.footcta .btn{background:var(--navy)}
+@media print{.strip,.footcta{display:none!important}}
