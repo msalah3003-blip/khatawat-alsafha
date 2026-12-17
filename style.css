@@ -91,7 +91,10 @@ h2.sec:first-child{margin-top:4px}
 /* subscribe */
 .ask{background:#eaf0fc;border:1px solid #d3ddf3;border-radius:16px;padding:15px 16px;margin:22px 0}
 .ask p{margin:0 0 10px;color:var(--soft)}
-.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:800;font-size:16px}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:800;font-size:16px;max-width:100%;box-sizing:border-box;white-space:normal;text-align:center;line-height:1.5}
+.ask p.small{overflow-wrap:anywhere;line-height:1.9}
+.ask p.small a.url{display:inline-block;direction:ltr;unicode-bidi:isolate;word-break:break-all;max-width:100%}
+.ask p.small a{overflow-wrap:anywhere}
 .btn:hover{background:#c8412c;color:#fff}
 
 /* footer */
@@ -143,4 +146,4 @@ footer.site nav a{border:0;color:var(--soft);font-weight:700}
 
 /* math runs stay left-to-right inside Arabic text */
 .m{direction:ltr;unicode-bidi:isolate}
-.item .m{white-space:nowrap}
+.item .m{white-space:normal}
