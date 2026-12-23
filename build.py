@@ -66,7 +66,6 @@ def page_shell(title, desc, body, canonical, extra_head=""):
   </nav>
 </div></header>
 <div class="strip"><div class="wrap">
-  <p>كل قنواتنا ومواقعنا في مكان واحد. <a href="{HUB}" target="_blank" rel="noopener">افتح الصفحة</a></p>
 </div></div>
 {body}
 <footer class="site"><div class="wrap">
@@ -78,10 +77,6 @@ def page_shell(title, desc, body, canonical, extra_head=""):
   </nav>
   <p class="small">الأسئلة من كتاب «الأداءات والتقييمات — الرياضيات — {GRADE} — {TERM}» الصادر عن وزارة التربية والتعليم والتعليم الفني المصرية، والشرح والحلول من إعداد الموقع. الموقع مجاني ولا يبيع شيئًا.</p>
   <p class="small">صفحة الكتاب على مكتبة الوزارة: <a href="{LIB_URL}" rel="noopener">studentbooks.moe.gov.eg</a></p>
-  <div class="footcta">
-    <p><b>خطوات الصفحة واحد من مواقع كتير.</b> رياضيات، علوم، عربي، تاريخ، وشرح مبسّط — كل المواقع والقنوات اللي بنعملها في مكان واحد.</p>
-    <a class="btn" href="{HUB}" target="_blank" rel="noopener">كل المواقع والقنوات</a>
-  </div>
 </div></footer>
 </body>
 </html>"""
