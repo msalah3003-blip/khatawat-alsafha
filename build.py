@@ -1,3 +1,26 @@
+# --- ad units (Adsterra + Monetag only: these sites carry no AdSense) ---
+_AD_MT = "<script>(function(s){s.dataset.zone='%s',s.src='https://nap5k.com/tag.min.js'})" \
+         "([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>"
+AD_HEAD = (_AD_MT % "12515460") + (_AD_MT % "12515464")
+AD_END = (_AD_MT % "12515465") + (_AD_MT % "12515466")
+AD_BANNER = ('<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;'
+             'overflow:hidden;min-height:90px"><script>atOptions = { \'key\' : \'8ea432186d9eb9fa57b73ae557cb0fe2\', '
+             '\'format\' : \'iframe\', \'height\' : 90, \'width\' : 728, \'params\' : {} };</script>'
+             '<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>')
+AD_BOX = ('<div class="ad-slot ad-slot-b" data-ad-slot="b" style="text-align:center;margin:18px 0;'
+          'overflow:hidden;min-height:250px"><script>atOptions = { \'key\' : \'8447dd9fe112fc63f9d6cfebd56a6566\', '
+          '\'format\' : \'iframe\', \'height\' : 250, \'width\' : 300, \'params\' : {} };</script>'
+          '<script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div>')
+
+
+def with_ads(html):
+    """3 Adsterra units + 4 Monetag tags per page. Never AdSense: one network per page."""
+    if not html or "atOptions" in html:
+        return html
+    html = html.replace("</head>", AD_HEAD + "\n</head>", 1)
+    return html.replace("</body>", AD_BANNER + AD_BOX + AD_BANNER + AD_END + "\n</body>", 1)
+
+# --- end ad units ---
 import re
 # -*- coding: utf-8 -*-
 import os, sys, html
@@ -264,6 +287,14 @@ def build_sitemap():
     items = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + items + "</urlset>")
+
+# re-emit every page through with_ads() so the ad units cannot be dropped by a rebuild
+_orig_page_fn = page_shell
+
+
+def page_shell(*a, **k):
+    return with_ads(_orig_page_fn(*a, **k))
+
 
 if __name__ == "__main__":
     for n in sorted(PAGES):
