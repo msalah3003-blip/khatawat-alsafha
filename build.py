@@ -279,7 +279,18 @@ def build_privacy():
     return page_shell(f"الخصوصية | {SITE}", "سياسة الخصوصية لموقع خطوات الصفحة: لا بيانات شخصية، لا ملفات تعريف ارتباط، لا تتبّع.", body, f"{BASE}privacy.html")
 
 def build_sitemap():
-    urls = [BASE, f"{BASE}about.html", f"{BASE}privacy.html"] + [f"{BASE}page-{n}.html" for n in sorted(PAGES)]
+    # main 17:09 (27 Dec): PAGES names only the pages this file builds. The other 34 lesson pages
+    # were written by the content scripts and are on disk in OUT, so the map has to follow the tree
+    # and not this file's dictionary - otherwise 34 real pages are never announced.
+    nums = set(PAGES)
+    try:
+        for f in os.listdir(OUT):
+            m = re.match(r"page-(\d+)\.html$", f)
+            if m:
+                nums.add(int(m.group(1)))
+    except OSError:
+        pass
+    urls = [BASE, f"{BASE}about.html", f"{BASE}privacy.html"] + [f"{BASE}page-{n}.html" for n in sorted(nums)]
     items = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + items + "</urlset>")
