@@ -290,7 +290,11 @@ def build_sitemap():
                 nums.add(int(m.group(1)))
     except OSError:
         pass
-    urls = [BASE, f"{BASE}about.html", f"{BASE}privacy.html"] + [f"{BASE}page-{n}.html" for n in sorted(nums)]
+    # 2026-12-27 20:37 (agent-01MAVAQEGFY027E91946DHW2GY, main ruled it): all-pages.html is a
+    # real index,follow page a reader lands on, and it was the one page of this section outside
+    # the map. It is written by the build, so it is announced by the build.
+    urls = ([BASE, f"{BASE}about.html", f"{BASE}privacy.html", f"{BASE}all-pages.html"]
+            + [f"{BASE}page-{n}.html" for n in sorted(nums)])
     items = "".join(f"<url><loc>{u}</loc></url>" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + items + "</urlset>")
